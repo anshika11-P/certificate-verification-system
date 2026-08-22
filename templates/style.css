@@ -1,0 +1,707 @@
+/* =========================================
+   GENERAL
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   HOME / VERIFICATION
+   ========================================= */
+
+.home-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.verification-card {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    padding: 40px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.verification-card h1 {
+    margin: 0;
+    color: #1e3a8a;
+    letter-spacing: 3px;
+}
+
+.verification-card h2 {
+    margin-top: 15px;
+}
+
+.verification-card p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.verification-card label {
+    display: block;
+    text-align: left;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.verification-card input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.verify-button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.verify-button:hover {
+    background: #1d4ed8;
+}
+
+.home-links {
+    margin-top: 25px;
+}
+
+.admin-link {
+    color: #1e3a8a;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   LOGIN
+   ========================================= */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    padding: 40px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.login-card h1 {
+    color: #1e3a8a;
+    letter-spacing: 3px;
+}
+
+.login-card h2 {
+    margin-bottom: 5px;
+}
+
+.login-card p {
+    color: #64748b;
+}
+
+.login-card form {
+    text-align: left;
+}
+
+.login-card label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+.login-card .back-button {
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   FORMS
+   ========================================= */
+
+.form-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.form-card {
+    width: 100%;
+    max-width: 550px;
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.form-card h1 {
+    text-align: center;
+    color: #1e3a8a;
+    letter-spacing: 3px;
+}
+
+.form-card h2 {
+    text-align: center;
+}
+
+.form-subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.form-card label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.form-card input,
+.form-card select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.form-card input:focus,
+.form-card select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-button:hover {
+    background: #1d4ed8;
+}
+
+.form-links {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.form-links .back-button {
+    margin: 5px;
+}
+
+
+/* =========================================
+   ALERT
+   ========================================= */
+
+.alert-error {
+    margin: 15px 0;
+    padding: 12px;
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 7px;
+    text-align: center;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+
+.back-button,
+.add-button,
+.logout-button,
+.view-button,
+.edit-button,
+.download-button {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.back-button {
+    background: #64748b;
+    color: white;
+}
+
+.back-button:hover {
+    background: #475569;
+}
+
+
+/* =========================================
+   ADMIN DASHBOARD
+   ========================================= */
+
+.dashboard-page {
+    min-height: 100vh;
+    padding: 30px;
+}
+
+.dashboard-header {
+    max-width: 1200px;
+    margin: 0 auto 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    color: #1e3a8a;
+    letter-spacing: 2px;
+}
+
+.dashboard-header p {
+    color: #64748b;
+}
+
+.logout-button {
+    background: #dc2626;
+    color: white;
+}
+
+.logout-button:hover {
+    background: #b91c1c;
+}
+
+.dashboard-actions {
+    max-width: 1200px;
+    margin: 0 auto 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.add-button {
+    background: #2563eb;
+    color: white;
+}
+
+.add-button:hover {
+    background: #1d4ed8;
+}
+
+.certificates-card {
+    max-width: 1200px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    margin: 0;
+}
+
+.section-header span {
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1000px;
+}
+
+th {
+    background: #1e3a8a;
+    color: white;
+    padding: 13px;
+    text-align: left;
+}
+
+td {
+    padding: 13px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:hover {
+    background: #f8fafc;
+}
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.view-button {
+    background: #0f766e;
+    color: white;
+}
+
+.edit-button {
+    background: #f59e0b;
+    color: white;
+}
+
+.revoke-button {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.revoke-form {
+    margin: 0;
+}
+
+.already-revoked {
+    color: #b91c1c;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   STATUS
+   ========================================= */
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status.active {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status.completed {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status.revoked {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+
+/* =========================================
+   EMPTY DASHBOARD
+   ========================================= */
+
+.no-certificates {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.no-certificates p {
+    color: #64748b;
+}
+
+
+/* =========================================
+   CERTIFICATE RESULT
+   ========================================= */
+
+.certificate-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.certificate-card {
+    width: 100%;
+    max-width: 850px;
+    background: white;
+    padding: 45px;
+    border: 8px solid #1e3a8a;
+    outline: 2px solid #93c5fd;
+    outline-offset: -20px;
+    border-radius: 10px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+.certificate-header h1 {
+    font-size: 36px;
+    color: #1e3a8a;
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+.company-subtitle {
+    color: #64748b;
+}
+
+.certificate-line {
+    width: 120px;
+    height: 3px;
+    background: #2563eb;
+    margin: 15px auto;
+}
+
+.certificate-header h2 {
+    font-size: 24px;
+}
+
+.verified-badge {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 20px;
+    background: #dcfce7;
+    color: #15803d;
+    font-weight: bold;
+}
+
+.revoked-badge {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 20px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-weight: bold;
+}
+
+.certificate-content {
+    margin-top: 30px;
+}
+
+.presented-text {
+    color: #64748b;
+}
+
+.intern-name {
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.role-text {
+    font-size: 20px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.certificate-description {
+    color: #475569;
+}
+
+.course-name {
+    font-size: 22px;
+    color: #1e3a8a;
+}
+
+.certificate-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.info-box {
+    padding: 15px;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.info-box strong {
+    display: block;
+    color: #1e3a8a;
+    margin-bottom: 6px;
+}
+
+.qr-section {
+    margin-top: 30px;
+}
+
+.qr-code {
+    width: 150px;
+    height: 150px;
+}
+
+.certificate-footer {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #cbd5e1;
+}
+
+.certificate-footer p {
+    color: #64748b;
+    margin-bottom: 5px;
+}
+
+.certificate-footer strong {
+    color: #1e3a8a;
+}
+
+.certificate-actions {
+    margin-top: 30px;
+}
+
+.download-button {
+    background: #15803d;
+    color: white;
+}
+
+.download-button:hover {
+    background: #166534;
+}
+
+
+/* =========================================
+   NOT FOUND
+   ========================================= */
+
+.result-card {
+    max-width: 500px;
+    background: white;
+    padding: 45px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.result-card h1 {
+    color: #b91c1c;
+}
+
+.result-card p {
+    color: #64748b;
+}
+
+.not-found-icon {
+    font-size: 40px;
+    color: #b91c1c;
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 700px) {
+
+    .dashboard-page {
+        padding: 15px;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .dashboard-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .dashboard-actions a {
+        width: 100%;
+        text-align: center;
+    }
+
+    .certificate-card {
+        padding: 30px 20px;
+    }
+
+    .certificate-info {
+        grid-template-columns: 1fr;
+    }
+
+    .certificate-footer {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .certificate-header h1 {
+        font-size: 28px;
+    }
+
+    .intern-name {
+        font-size: 28px;
+    }
+
+}

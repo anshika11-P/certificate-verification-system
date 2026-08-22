@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Certificate Verification - HalwaiSetu</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<style>
+    
+    * {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #1583f1;
+}
+
+.home-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.verification-card {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+.verification-card h1 {
+    color: #1e3a8a;
+    letter-spacing: 3px;
+}
+
+.verification-card h2 {
+    color: #1e293b;
+}
+
+.verification-card p {
+    color: #64748b;
+}
+
+.verification-card label {
+    display: block;
+    text-align: left;
+    font-weight: bold;
+    margin: 20px 0 7px;
+}
+
+.verification-card input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+.verify-button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.verify-button:hover {
+    background: #1d4ed8;
+}
+
+.home-links {
+    margin-top: 25px;
+}
+
+.admin-link {
+    color: #1e3a8a;
+    font-weight: bold;
+}
+</style>
+
+<body>
+
+<div class="home-page">
+
+    <div class="verification-card">
+
+        <h1>HALWAISETU</h1>
+
+        <h2>Certificate Verification System</h2>
+
+        <p>
+            Verify an internship certificate using its unique Certificate ID.
+        </p>
+
+        <form
+            action="{{ url_for('verify') }}"
+            method="POST"
+        >
+
+            <label for="certificate_id">
+                Certificate ID
+            </label>
+
+            <input
+                type="text"
+                id="certificate_id"
+                name="certificate_id"
+                placeholder="Example: HS-2026-FE-0001"
+                required
+            >
+<br>
+            <button
+                type="submit"
+                class="verify-button"
+            >
+                Verify Certificate
+            </button>
+
+        </form>
+
+        <div class="home-links">
+
+            <a
+                href="{{ url_for('admin_login') }}"
+                class="admin-link"
+            >
+                Admin Login
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Certificate - HalwaiSetu</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<style>
+    * {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+}
+
+.form-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.form-card {
+    width: 100%;
+    max-width: 550px;
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+.form-card h1 {
+    text-align: center;
+    color: #1e3a8a;
+    letter-spacing: 3px;
+}
+
+.form-card h2 {
+    text-align: center;
+}
+
+.form-subtitle {
+    text-align: center;
+    color: #64748b;
+}
+
+.form-card label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.form-card input,
+.form-card select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+.submit-button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #f59e0b;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form-links {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.back-button {
+    display: inline-block;
+    margin: 5px;
+    padding: 10px 16px;
+    background: #64748b;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+}
+
+.alert-error {
+    padding: 12px;
+    background: #fee2e2;
+    color: #b91c1c;
+    border-radius: 7px;
+    text-align: center;
+}
+</style>
+<body>
+
+<div class="form-page">
+
+    <div class="form-card">
+
+        <h1>HALWAISETU</h1>
+
+        <h2>Edit Certificate</h2>
+
+        <p class="form-subtitle">
+            Update certificate information
+        </p>
+
+        {% if error %}
+
+        <div class="alert-error">
+            {{ error }}
+        </div>
+
+        {% endif %}
+
+
+        <form method="POST">
+
+            <label for="student_name">
+                Intern Name
+            </label>
+
+            <input
+                type="text"
+                id="student_name"
+                name="student_name"
+                value="{{ certificate.student_name }}"
+                required
+            >
+
+
+            <label for="role">
+                Role
+            </label>
+
+            <select
+                id="role"
+                name="role"
+                required
+            >
+
+                <option value="Frontend"
+                    {% if certificate.role == "Frontend" %}selected{% endif %}>
+                    Frontend
+                </option>
+
+                <option value="Backend"
+                    {% if certificate.role == "Backend" %}selected{% endif %}>
+                    Backend
+                </option>
+
+                <option value="Fullstack"
+                    {% if certificate.role == "Fullstack" %}selected{% endif %}>
+                    Fullstack
+                </option>
+
+                <option value="Data Analyst"
+                    {% if certificate.role == "Data Analyst" %}selected{% endif %}>
+                    Data Analyst
+                </option>
+
+            </select>
+
+
+            <label for="start_date">
+                Start Date
+            </label>
+
+            <input
+                type="date"
+                id="start_date"
+                name="start_date"
+                value="{{ certificate.start_date }}"
+                required
+            >
+
+
+            <label for="end_date">
+                End Date
+            </label>
+
+            <input
+                type="date"
+                id="end_date"
+                name="end_date"
+                value="{{ certificate.end_date }}"
+                required
+            >
+
+
+            <label for="status">
+                Status
+            </label>
+
+            <select
+                id="status"
+                name="status"
+                required
+            >
+
+                <option value="Active"
+                    {% if certificate.status == "Active" %}selected{% endif %}>
+                    Active
+                </option>
+
+                <option value="Completed"
+                    {% if certificate.status == "Completed" %}selected{% endif %}>
+                    Completed
+                </option>
+
+                <option value="Revoked"
+                    {% if certificate.status == "Revoked" %}selected{% endif %}>
+                    Revoked
+                </option>
+
+            </select>
+
+
+            <label for="course">
+                Course / Internship
+            </label>
+
+            <input
+                type="text"
+                id="course"
+                name="course"
+                value="{{ certificate.course }}"
+                required
+            >
+
+
+            <label for="issue_date">
+                Issue Date
+            </label>
+
+            <input
+                type="date"
+                id="issue_date"
+                name="issue_date"
+                value="{{ certificate.issue_date }}"
+                required
+            >
+
+
+            <button
+                type="submit"
+                class="submit-button"
+            >
+                Update Certificate
+            </button>
+
+        </form>
+
+
+        <div class="form-links">
+
+            <a
+                href="{{ url_for('admin_dashboard') }}"
+                class="back-button"
+            >
+                Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

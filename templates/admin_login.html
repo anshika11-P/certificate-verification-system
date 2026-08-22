@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login - HalwaiSetu</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<style>
+    * {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+.login-card h1 {
+    color: #1e3a8a;
+    letter-spacing: 3px;
+}
+
+.login-card h2 {
+    color: #1e293b;
+}
+
+.login-card p {
+    color: #64748b;
+}
+
+.login-card form {
+    text-align: left;
+}
+
+.login-card label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+.submit-button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-button:hover {
+    background: #1d4ed8;
+}
+
+.alert-error {
+    padding: 12px;
+    margin: 15px 0;
+    background: #fee2e2;
+    color: #b91c1c;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 16px;
+    background: #64748b;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+}
+</style>
+<body>
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <h1>HALWAISETU</h1>
+
+        <h2>Admin Login</h2>
+
+        <p>
+            Authorized users only
+        </p>
+
+        {% if error %}
+
+        <div class="alert-error">
+            {{ error }}
+        </div>
+
+        {% endif %}
+
+        <form method="POST">
+
+            <label for="username">
+                Username
+            </label>
+
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter username"
+                required
+            >
+
+            <label for="password">
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter password"
+                required
+            >
+
+            <button
+                type="submit"
+                class="submit-button"
+            >
+                Login
+            </button>
+
+        </form>
+
+        <a
+            href="{{ url_for('home') }}"
+            class="back-button"
+        >
+            Back to Verification
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

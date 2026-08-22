@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - HalwaiSetu</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<style>
+    * {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+.login-card h1 {
+    color: #1e3a8a;
+    letter-spacing: 3px;
+}
+
+.login-card h2 {
+    color: #1e293b;
+}
+
+.login-card p {
+    color: #64748b;
+}
+
+.login-card form {
+    text-align: left;
+}
+
+.login-card label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+.submit-button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-button:hover {
+    background: #1d4ed8;
+}
+
+.alert-error {
+    padding: 12px;
+    margin: 15px 0;
+    background: #fee2e2;
+    color: #b91c1c;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 16px;
+    background: #64748b;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+}
+.add-button {
+    background :#2563eb;
+    color:#cbd5e1
+}
+.add-button:hover{
+    background: #1e293b;
+}
+.back-button {
+    background: #1d4ed8;
+    color: white;
+}
+.back-button:hover {
+    background: #1e293b;
+}
+.logout-button {
+    background-color: #1d4ed8;
+    color: #d4d6db;
+}
+.logout-button:hover {
+    background: #808799;
+}
+</style>
+<body>
+
+<div class="dashboard-page">
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <h1>HALWAISETU</h1>
+
+            <p>
+                Certificate Administration Panel
+            </p>
+
+        </div>
+
+        <a
+            href="{{ url_for('admin_logout') }}"
+            class="logout-button"
+        >
+            Logout
+        </a>
+
+    </div>
+
+<br><br>
+    <div class="dashboard-actions">
+
+        <a
+            href="{{ url_for('add_certificate') }}"
+            class="add-button"
+        >
+            + Add New Certificate
+        </a>
+<br><br><br>
+        <a
+            href="{{ url_for('home') }}"
+            class="back-button"
+        >
+            Back to Verification
+        </a>
+
+    </div>
+
+
+    <div class="certificates-card">
+
+        <div class="section-header">
+
+            <h2>
+                Issued Certificates
+            </h2>
+
+            <span>
+                Total: {{ certificates|length }}
+            </span>
+
+        </div>
+
+
+        {% if certificates %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Certificate ID</th>
+                        <th>Intern Name</th>
+                        <th>Role</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Status</th>
+                        <th>Issue Date</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for certificate in certificates %}
+
+                    <tr>
+
+                        <td>
+                            <strong>
+                                {{ certificate.certificate_id }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            {{ certificate.student_name }}
+                        </td>
+
+                        <td>
+                            {{ certificate.role or "-" }}
+                        </td>
+
+                        <td>
+                            {{ certificate.start_date or "-" }}
+                        </td>
+
+                        <td>
+                            {{ certificate.end_date or "-" }}
+                        </td>
+
+                        <td>
+
+                            {% if certificate.status == "Active" %}
+
+                                <span class="status active">
+                                    Active
+                                </span>
+
+                            {% elif certificate.status == "Completed" %}
+
+                                <span class="status completed">
+                                    Completed
+                                </span>
+
+                            {% elif certificate.status == "Revoked" %}
+
+                                <span class="status revoked">
+                                    Revoked
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ certificate.issue_date }}
+                        </td>
+
+                        <td>
+
+                            <div class="action-buttons">
+
+                                <a
+                                    href="{{ url_for(
+                                        'verify',
+                                        certificate_id=certificate.certificate_id
+                                    ) }}"
+                                    class="view-button"
+                                >
+                                    View
+                                </a>
+
+                                <a
+                                    href="{{ url_for(
+                                        'edit_certificate',
+                                        certificate_id=certificate.id
+                                    ) }}"
+                                    class="edit-button"
+                                >
+                                    Edit
+                                </a>
+
+                                {% if certificate.status != "Revoked" %}
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for(
+                                        'revoke_certificate',
+                                        certificate_id=certificate.id
+                                    ) }}"
+                                    class="revoke-form"
+                                    onsubmit="return confirm(
+                                        'Are you sure you want to revoke this certificate?'
+                                    );"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="revoke-button"
+                                    >
+                                        Revoke
+                                    </button>
+
+                                </form>
+
+                                {% else %}
+
+                                <span class="already-revoked">
+                                    Revoked
+                                </span>
+
+                                {% endif %}
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="no-certificates">
+
+            <h3>
+                No Certificates Found
+            </h3>
+
+            <p>
+                No certificates have been issued yet.
+            </p>
+
+            <a
+                href="{{ url_for('add_certificate') }}"
+                class="add-button"
+            >
+                + Add Your First Certificate
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
