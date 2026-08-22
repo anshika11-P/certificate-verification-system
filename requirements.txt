@@ -1,0 +1,6 @@
+Flask
+Flask-SQLALchemy
+qrcode
+Pillow
+reportlab
+gunicorn
